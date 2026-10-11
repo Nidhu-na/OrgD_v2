@@ -1,0 +1,188 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User preferences and circadian schedule boundaries",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Unique user identifier matching auth UID"
+        },
+        "wakeTime": {
+          "type": "string",
+          "description": "Target wake time in HH:mm"
+        },
+        "sleepTime": {
+          "type": "string",
+          "description": "Target sleep time in HH:mm"
+        },
+        "workStart": {
+          "type": "string",
+          "description": "Work window start in HH:mm"
+        },
+        "workEnd": {
+          "type": "string",
+          "description": "Work window end in HH:mm"
+        },
+        "theme": {
+          "type": "string",
+          "description": "UI theme (dark or light)"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Last updated timestamp"
+        }
+      },
+      "required": ["userId", "wakeTime", "sleepTime", "workStart", "workEnd"]
+    },
+    "ScheduleBlock": {
+      "title": "ScheduleBlock",
+      "description": "An individual time block inside the user's day plan",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Block unique ID"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner user ID"
+        },
+        "title": {
+          "type": "string",
+          "description": "Activity or task title",
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "description": "Block category classification",
+          "enum": ["deep_work", "break", "meal", "exercise", "personal", "sleep"]
+        },
+        "startTime": {
+          "type": "string",
+          "description": "Start time in HH:mm"
+        },
+        "endTime": {
+          "type": "string",
+          "description": "End time in HH:mm"
+        },
+        "durationMinutes": {
+          "type": "number",
+          "description": "Duration in minutes"
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the block is marked finished"
+        },
+        "actualDurationMinutes": {
+          "type": "number",
+          "description": "Actual measured focus minutes"
+        },
+        "order": {
+          "type": "number",
+          "description": "Order position index"
+        }
+      },
+      "required": ["id", "userId", "title", "category", "startTime", "endTime", "durationMinutes"]
+    },
+    "FocusSession": {
+      "title": "FocusSession",
+      "description": "Logged focus timer record",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Session ID"
+        },
+        "userId": {
+          "type": "string",
+          "description": "User identifier"
+        },
+        "blockId": {
+          "type": "string",
+          "description": "Associated block ID"
+        },
+        "blockTitle": {
+          "type": "string",
+          "description": "Name of focused block"
+        },
+        "category": {
+          "type": "string",
+          "description": "Category"
+        },
+        "startedAt": {
+          "type": "string",
+          "description": "Start ISO string"
+        },
+        "endedAt": {
+          "type": "string",
+          "description": "End ISO string"
+        },
+        "durationMinutes": {
+          "type": "number",
+          "description": "Total focused duration"
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Completed flag"
+        }
+      },
+      "required": ["id", "userId", "blockTitle", "category", "durationMinutes", "completed"]
+    },
+    "EveningReview": {
+      "title": "EveningReview",
+      "description": "Daily 30-second evening reflection",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Review ID"
+        },
+        "userId": {
+          "type": "string",
+          "description": "User ID"
+        },
+        "date": {
+          "type": "string",
+          "description": "Review date YYYY-MM-DD"
+        },
+        "energyLevel": {
+          "type": "number",
+          "description": "Energy level 1 to 5"
+        },
+        "mood": {
+          "type": "string",
+          "description": "Mood descriptor"
+        },
+        "completionRate": {
+          "type": "number",
+          "description": "Percentage 0 to 100"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp created"
+        }
+      },
+      "required": ["id", "userId", "date", "energyLevel", "mood", "completionRate"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Stores user circadian profile and schedule preferences"
+    },
+    "/users/{userId}/blocks/{blockId}": {
+      "schema": "ScheduleBlock",
+      "description": "Stores user scheduled day blocks"
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": "FocusSession",
+      "description": "Stores historical focus timer sessions"
+    },
+    "/users/{userId}/reviews/{reviewId}": {
+      "schema": "EveningReview",
+      "description": "Stores nightly reflection records"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "OrgD — Organize Your Day",
+  "description": "An AI-powered adaptive day planner. Plan less. Do more. Stay on track with real-time schedule reshuffling and focus mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

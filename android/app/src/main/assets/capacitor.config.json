@@ -1,0 +1,11 @@
+{
+	"appId": "com.orgd.app",
+	"appName": "Orgd",
+	"webDir": "dist",
+	"plugins": {
+		"LocalNotifications": {
+			"smallIcon": "ic_stat_icon",
+			"iconColor": "#4F8CFF"
+		}
+	}
+}
